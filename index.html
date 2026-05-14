@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Secret Messenger 🔐</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #1a1a2e;
+            color: #fff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        .container {
+            background-color: #16213e;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            width: 100%;
+            max-width: 400px;
+            text-align: center;
+        }
+
+        h2 { color: #4ecca3; }
+
+        textarea, input {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            border-radius: 8px;
+            border: none;
+            background: #0f3460;
+            color: white;
+            box-sizing: border-box;
+        }
+
+        .output-box {
+            min-height: 50px;
+            background: #533483;
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 8px;
+            word-break: break-all;
+            font-size: 1.2rem;
+        }
+
+        .status {
+            font-size: 0.8rem;
+            margin-top: 5px;
+            color: #e94560;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Pesan Rahasia 🤫</h2>
+    
+    <!-- Input Pesan -->
+    <textarea id="inputPesan" placeholder="Ketik pesan rahasia di sini..." rows="4"></textarea>
+
+    <!-- Input Kata Kunci -->
+    <input type="password" id="kataKunci" placeholder="Masukkan Kata Kunci untuk mengintip">
+    
+    <div class="status" id="notif">Teks disamarkan...</div>
+
+    <!-- Tampilan Hasil -->
+    <div class="output-box" id="output">
+        ✨ Menunggu pesan...
+    </div>
+</div>
+
+<script>
+    const inputPesan = document.getElementById('inputPesan');
+    const kataKunci = document.getElementById('kataKunci');
+    const output = document.getElementById('output');
+    const notif = document.getElementById('notif');
+
+    // KATA KUNCI YANG DITENTUKAN
+    const KUNCI_RAHASIA = "BukaPintu"; 
+
+    function prosesPesan() {
+        const teks = inputPesan.value;
+        const kunci = kataKunci.value;
+
+        if (teks === "") {
+            output.innerText = "✨ Menunggu pesan...";
+            return;
+        }
+
+        if (kunci === KUNCI_RAHASIA) {
+            // Jika kunci benar, tampilkan teks asli
+            output.innerText = teks;
+            output.style.background = "#4ecca3";
+            notif.innerText = "Akses Diterima! ✅";
+        } else {
+            // Jika kunci salah/kosong, ubah teks jadi emoji/kode rahasia
+            // Menggunakan btoa (Base64) lalu diganti menjadi emoji secara acak
+            const encoded = btoa(teks).substring(0, 15); 
+            output.innerText = "🔐 " + encoded.replace(/[a-zA-Z]/g, "🌀");
+            output.style.background = "#533483";
+            notif.innerText = "Teks terkunci. Masukkan kunci yang benar.";
+        }
+    }
+
+    // Jalankan fungsi setiap kali ada input
+    inputPesan.addEventListener('input', prosesPesan);
+    kataKunci.addEventListener('input', prosesPesan);
+</script>
+
+</body>
+</html>
